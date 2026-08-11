@@ -18,23 +18,30 @@ This is the source code for Federico Germano's personal website. This CLAUDE.md 
 ```
 /
 ├── CLAUDE.md          # This file
-└── (project files to be added)
+├── README.md          # App-specific overview
+├── src/
+│   ├── app/           # Next.js App Router routes
+│   │   ├── page.tsx           # / — Dashboard
+│   │   ├── log/                # /log — Log a workout
+│   │   ├── history/            # /history, /history/[id]
+│   │   ├── progress/           # /progress — charts
+│   │   └── templates/          # /templates — routines
+│   ├── components/    # Shared UI (NavBar, ui.tsx, ExercisePicker)
+│   ├── lib/            # storage.ts, store.tsx, exercises.ts, workout-math.ts
+│   └── types.ts        # Core data model
+└── public/
 ```
-
-Update this section once the project structure is established.
-
----
 
 ## Technology Stack
 
-_To be documented once the stack is chosen._
-
-Common choices for personal websites include:
-- Static site generators (Next.js, Astro, Hugo, Eleventy)
-- Styling (Tailwind CSS, CSS Modules, Sass)
-- Hosting (Vercel, Netlify, GitHub Pages)
-
-**Action required:** Update this section with the actual stack used.
+- **Framework:** Next.js 16 (App Router, Turbopack), React 19, TypeScript
+- **Styling:** Tailwind CSS v4
+- **Charts:** Recharts
+- **Data:** Client-side only — `localStorage`, no backend/database (see
+  `src/lib/storage.ts` and `src/lib/store.tsx`). This is a workout-tracking
+  app ("Gym App"), not the portfolio content described elsewhere in this
+  file — update this section again if the site's purpose changes.
+- **Hosting:** Not yet configured (Vercel is a natural fit for Next.js).
 
 ---
 
@@ -60,17 +67,14 @@ npm run dev
 # Build for production
 npm run build
 
-# Run tests
-npm test
+# Run production build locally
+npm run start
 
 # Lint code
 npm run lint
-
-# Format code
-npm run format
 ```
 
-**Action required:** Replace placeholders above with the actual commands from `package.json` (or equivalent).
+No test suite or formatter is configured yet.
 
 ---
 
@@ -156,3 +160,13 @@ This CLAUDE.md should be kept current. Update it when:
 - Code conventions or formatting rules change
 - Deployment or CI/CD setup changes
 - Directory structure changes significantly
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+# This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
